@@ -89,16 +89,11 @@ textarea{width:100%;min-height:80px;padding:10px;border-radius:10px;border:1px s
 .whoh{grid-column:1/-1;font-family:"Be Vietnam Pro",sans-serif;font-weight:800;text-transform:uppercase;color:var(--gold);font-size:15px;letter-spacing:.04em;margin-top:6px}
 .who .tet{grid-column:1/-1;display:flex;gap:8px;align-items:center;font-size:14px}
 .who .tet input{width:20px;height:20px;accent-color:var(--gold)}
-.views{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;gap:6px;padding:6px;border-radius:999px;background:var(--red);border:2px solid var(--gold);box-shadow:0 8px 24px rgba(60,0,0,.35)}
-.views button,.views button[aria-pressed=false]{border-color:transparent!important;white-space:nowrap;background:transparent;color:var(--gold)}
-.views button[aria-pressed=true]{background:var(--gold)!important;color:var(--red)!important}
-body{padding-bottom:84px}
-@media(min-width:900px){
- body{padding-bottom:0;padding-left:132px}
- .views{left:0;top:0;bottom:0;transform:none;flex-direction:column;justify-content:center;gap:10px;width:120px;padding:12px 10px;border-radius:0;border:0;border-right:3px solid var(--gold);box-shadow:4px 0 18px rgba(60,0,0,.25);background:linear-gradient(180deg,#7B0D0D,#5A0808)}
- .views button,.views button[aria-pressed=false],.views button[aria-pressed=true]{width:100%;white-space:normal;line-height:1.25;min-height:84px;padding:10px 8px;border-radius:14px;border:2px solid var(--gold)!important;font-size:13px;text-align:center}
- .stage.full{left:0}
-}
+.vbtn{display:flex;align-items:flex-end}
+.vbtn button{width:100%;min-height:46px;padding:0 12px;border-radius:10px;border:2px solid var(--gold);background:rgba(0,0,0,.18);color:var(--gold);font-family:"Be Vietnam Pro",sans-serif;font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.02em;cursor:pointer;transition:background .2s}
+.vbtn button:hover{background:rgba(242,194,48,.15)}
+.vbtn button[aria-pressed=true]{background:var(--gold);color:var(--red);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+@media(min-width:900px){.who{grid-template-columns:repeat(5,minmax(0,1fr))!important;column-gap:14px;row-gap:12px}}
 .views button{min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--red);background:#fff;color:var(--red);font-family:"Be Vietnam Pro",sans-serif;font-weight:800;text-transform:uppercase;font-size:14px;cursor:pointer}
 .views button[aria-pressed=true]{background:var(--red);color:var(--gold);border-color:var(--gold)}
 .main{padding-top:58px!important}
@@ -114,11 +109,12 @@ body{padding-bottom:84px}
 .brainv{padding:18px 18px 10px}
 .brainv h2{font-size:30px;color:var(--red)}
 .bsub{color:var(--mut);margin:6px 0 14px;max-width:80ch}
-.stage{position:relative;height:min(78vh,720px);min-height:420px;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#2a0808 0%,#120303 55%,#070101 100%);border:2px solid var(--gold2)}
+.stage{position:relative;height:min(78vh,720px);min-height:420px;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#2F56E0 0%,#1C3BB5 40%,#0E2276 75%,#071350 100%);border:2px solid var(--gold2)}
 .stage canvas{width:100%;height:100%;display:block;cursor:grab}
 .blabels{position:absolute;inset:0;pointer-events:none}
 .blabels span{position:absolute;transform:translate(-50%,-140%);color:#fff;font:700 13px Arimo,sans-serif;text-shadow:0 1px 4px #000;white-space:nowrap}
-.blabels span.k{color:#F3E6D0;font-weight:400;font-size:12px;opacity:.85}
+.blabels span.k{color:#F3F7FF;font-weight:400;font-size:12px;opacity:.9}
+.blabels span.o{opacity:.55;font-style:italic}
 .bstat{position:absolute;top:14px;right:16px;color:#F2C230;font:700 14px "Be Vietnam Pro",sans-serif;text-align:right}
 .bhint{position:absolute;left:16px;bottom:12px;color:#c9b8a5;font-size:13px}
 .binfo{position:absolute;left:16px;top:14px;max-width:min(320px,80%);background:rgba(251,247,239,.96);color:var(--ink);border-top:4px solid var(--gold2);border-radius:10px;padding:12px 14px;font-size:14px}
@@ -167,6 +163,8 @@ body{padding-bottom:84px}
    <label>Ngày gặp<input id="pdate" type="date"></label>
    <label>Giờ sinh<select id="ptime"><option value="-1">Không rõ</option><option value="0">Tý sớm (00:00–00:59)</option><option value="1">Sửu (01:00–02:59)</option><option value="2">Dần (03:00–04:59)</option><option value="3">Mão (05:00–06:59)</option><option value="4">Thìn (07:00–08:59)</option><option value="5">Tỵ (09:00–10:59)</option><option value="6">Ngọ (11:00–12:59)</option><option value="7">Mùi (13:00–14:59)</option><option value="8">Thân (15:00–16:59)</option><option value="9">Dậu (17:00–18:59)</option><option value="10">Tuất (19:00–20:59)</option><option value="11">Hợi (21:00–22:59)</option><option value="12">Tý muộn (23:00–23:59)</option></select></label>
    <label>Giới tính<select id="psex"><option value="">Không rõ</option><option value="男">Nam</option><option value="女">Nữ</option></select></label>
+   <div class="vbtn"><button id="vEval" aria-pressed="true">Thẩm định</button></div>
+   <div class="vbtn"><button id="vBrain" aria-pressed="false">Bộ não thứ hai 3D</button></div>
   </div>
  </div>
 </header>
@@ -208,7 +206,7 @@ body{padding-bottom:84px}
   <div class="binfo" id="binfo" hidden></div>
   <div class="bload" id="bload">Đang nạp khối não...</div>
  </div>
- <div class="blegend"><span><i style="background:#F2C230"></i>Thực tế: 5 tiêu chí quan sát</span><span><i style="background:#7ED957"></i>Khoa học: biểu hiện hành vi</span><span><i style="background:#ff5a4e"></i>Biểu hiện cần lưu ý</span><span><i style="background:#E0457B"></i>Tâm linh: quẻ, can chi, mệnh, số chủ đạo</span><span><i style="background:#B794F6"></i>Người đã thẩm định</span></div>
+ <div class="blegend"><span><i style="background:#F2C230"></i>Thực tế: 5 tiêu chí quan sát</span><span><i style="background:#7ED957"></i>Khoa học: biểu hiện hành vi</span><span><i style="background:#ff5a4e"></i>Biểu hiện cần lưu ý</span><span><i style="background:#E0457B"></i>Tâm linh: quẻ, can chi, mệnh, số chủ đạo</span><span><i style="background:#B794F6"></i>Người đã thẩm định</span><span><i style="background:#BFD3FF"></i>Kỹ năng sắp bổ sung</span></div>
 </section>
 
 <section class="wrap hist">
@@ -216,7 +214,6 @@ body{padding-bottom:84px}
  <div class="hl" id="hist"><p class="empty">Chưa có đánh giá nào được lưu trên trình duyệt này.</p></div>
 </section>
 
-<nav class="views" aria-label="Chế độ xem"><button id="vEval" aria-pressed="true">Thẩm định</button><button id="vBrain" aria-pressed="false">Bộ não thứ hai 3D</button></nav>
 <footer class="way">
  <div class="wrap">
   <div><h3>Cách quẻ được lập</h3><p>Mỗi hào là một tiêu chí, từ dưới lên: Minh bạch (nền móng), Tâm, Tài, Hào phóng, Tầm, Thần khí. Điểm từ 55 trở lên là hào dương (liền), dưới 55 là hào âm (đứt). Sáu hào ghép thành một trong 64 quẻ.</p></div>
@@ -479,20 +476,25 @@ function glow(color,size){const cv=document.createElement('canvas');cv.width=cv.
 function init(){
  const c=$('bc');
  ren=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));
- scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.set(0,1.2,5.2);
+ scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.set(0,.45,5);
  ctl=new THREE.OrbitControls(cam,c);ctl.enableDamping=true;ctl.minDistance=2.4;ctl.maxDistance=12;ctl.enablePan=false;
  const sg=new THREE.BufferGeometry(),sp=[];for(let i=0;i<900;i++){const r=20+Math.random()*25,a=Math.random()*6.283,b=Math.acos(2*Math.random()-1);sp.push(r*Math.sin(b)*Math.cos(a),r*Math.cos(b),r*Math.sin(b)*Math.sin(a))}
  sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xF3E6D0,size:.06,transparent:true,opacity:.7})));
  globe=new THREE.Group();scene.add(globe);
  // dark core + atmosphere
- globe.add(new THREE.Mesh(new THREE.SphereGeometry(R*.985,48,32),new THREE.MeshBasicMaterial({color:0x1a0505,transparent:true,opacity:.85})));
- const atm=glow(0xF2C230,R*3.2);atm.material.opacity=.18;globe.add(atm);
+ globe.add(new THREE.Mesh(new THREE.SphereGeometry(R*.985,48,32),new THREE.MeshBasicMaterial({color:0x0A1A5C,transparent:true,opacity:.9})));
+ const atm=glow(0x9EC5FF,R*3.1);atm.material.opacity=.22;globe.add(atm);
  // latitudes & meridians
- for(let lat=-75;lat<=75;lat+=15){const pts=[];for(let i=0;i<=128;i++)pts.push(P(lat,i/128*Math.PI*2));globe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),lineMat(lat===0?0xF2C230:0xC9A24A,lat===0?.9:.22)))}
- for(let k=0;k<18;k++){const lon=k/18*Math.PI*2,pts=[];for(let i=0;i<=96;i++)pts.push(P(-90+i/96*180,lon));globe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),lineMat(0xC9A24A,.14)))}
+ const nm=(c,o)=>new THREE.LineBasicMaterial({color:c,transparent:true,opacity:o});
+ for(let lat=-80;lat<=80;lat+=10){const pts=[];for(let i=0;i<=160;i++)pts.push(P(lat,i/160*Math.PI*2,R*1.001));const g=new THREE.BufferGeometry().setFromPoints(pts);
+  if(lat===0){globe.add(new THREE.Line(g,lineMat(0xffffff,1)));const g2=new THREE.Line(g,nm(0x0B2FA8,1));g2.scale.setScalar(1.012);globe.add(g2);const g3=new THREE.Line(g,lineMat(0xffffff,.5));g3.scale.setScalar(1.024);globe.add(g3)}
+  else if(lat%20===0)globe.add(new THREE.Line(g,lineMat(0xffffff,.32)));
+  else globe.add(new THREE.Line(g,nm(0x1240C8,.95)))}
+ for(const t of [23.44,-23.44]){const pts=[];for(let i=0;i<=160;i++)pts.push(P(t,i/160*Math.PI*2,R*1.003));globe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),lineMat(0xBFE0FF,.55)))}
+ for(let k=0;k<18;k++){const lon=k/18*Math.PI*2,pts=[];for(let i=0;i<=96;i++)pts.push(P(-90+i/96*180,lon));globe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),k%3===0?lineMat(0xffffff,.22):nm(0x1240C8,.8)))}
  // surface dust
  const dg=new THREE.BufferGeometry(),dp=[];for(let i=0;i<1600;i++){const u=Math.random()*2-1,t=Math.random()*6.283,s=Math.sqrt(1-u*u);dp.push(R*s*Math.cos(t),R*u,R*s*Math.sin(t))}
- dg.setAttribute('position',new THREE.Float32BufferAttribute(dp,3));globe.add(new THREE.Points(dg,new THREE.PointsMaterial({color:0xF3E6D0,size:.018,transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false})));
+ dg.setAttribute('position',new THREE.Float32BufferAttribute(dp,3));globe.add(new THREE.Points(dg,new THREE.PointsMaterial({color:0xDCEBFF,size:.018,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false})));
  $('bc').addEventListener('click',pick);
  document.querySelectorAll('#bspeed button').forEach(b=>b.addEventListener('click',()=>{speed=+b.dataset.s;$('bspd').value=speed;mark()}));
  $('bspd').addEventListener('input',e=>{speed=+e.target.value;mark()});
@@ -507,7 +509,7 @@ function init(){
 function mark(){document.querySelectorAll('#bspeed button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===speed))}
 async function full(){const st=$('stage');const on=!st.classList.contains('full');st.classList.toggle('full',on);$('bfull').textContent=on?'Thu nhỏ':'Toàn màn hình';try{if(on&&st.requestFullscreen)await st.requestFullscreen();else if(!on&&document.fullscreenElement)await document.exitFullscreen()}catch(e){}setTimeout(resize,60)}
 function clear(){for(const a of arcs)globe.remove(a);for(const n of nodes)(n.parent||scene).remove(n.obj);for(const p of people)scene.remove(p.ring);arcs=[];nodes=[];people=[];$('blabels').innerHTML='';labels=[]}
-function label(text,obj,k){const s=document.createElement('span');s.textContent=text;if(k)s.className='k';$('blabels').appendChild(s);labels.push({el:s,obj})}
+function label(text,obj,k){const s=document.createElement('span');s.textContent=text;if(k)s.className=k===1?'k':k;$('blabels').appendChild(s);labels.push({el:s,obj})}
 function addArcs(kind,items){
  const bands=BANDS[kind],per=Math.max(4,Math.ceil(items.length/bands.length));
  items.forEach((it,i)=>{
@@ -523,6 +525,21 @@ function addArcs(kind,items){
   const n={obj:end,parent:globe,kind,title:it.title,body:it.body,line:ln,ph:Math.random()*6};nodes.push(n);
   if(it.label)label(it.label,end,1);
  });
+}
+const SK=[
+ ['thuc','Quan sát ánh mắt',1],['thuc','Lắng nghe lời nói',1],['thuc','Đọc hành động',1],['thuc','Chữ tín việc nhỏ',1],['thuc','Cảm nhận thần khí',1],['thuc','5 tiêu chí đối tác',1],['thuc','Kiểm chứng lý lịch',0],['thuc','Thẩm định tài chính',0],
+ ['khoa','Ngôn ngữ cơ thể',1],['khoa','Tâm lý hành vi',1],['khoa','Nhất quán lời và việc',1],['khoa','Trí tuệ cảm xúc',0],['khoa','Vi biểu cảm',0],['khoa','Mô hình DISC',0],['khoa','Đàm phán',0],
+ ['tam','Kinh Dịch 64 quẻ',1],['tam','Tử vi đẩu số',1],['tam','Bát tự Tứ trụ',1],['tam','Âm lịch Can Chi',1],['tam','Ngũ hành nạp âm',1],['tam','Thần số học',1],['tam','Ngũ hành sinh khắc',1],['tam','Cân xương đoán số',0],['tam','Chiêm tinh phương Tây',0],['tam','Chiêm tinh Vệ Đà',0],['tam','Tiểu Lục Nhâm',0]];
+const SKLAT={thuc:60,khoa:-4,tam:-62};
+function addSkills(){
+ for(const kind of ['thuc','khoa','tam']){const list=SK.filter(x=>x[0]===kind);list.forEach((x,i)=>{
+  const lon=i/list.length*Math.PI*2+(kind==='khoa'?.25:0),lat=SKLAT[kind]+(i%2?4:-4);
+  const pts=[];for(let j=0;j<=24;j++)pts.push(P(lat,lon+j/24*.32,R*1.006));
+  const col=x[2]?COL[kind]:0xBFD3FF;const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),lineMat(col,x[2]?.9:.45));globe.add(ln);arcs.push(ln);
+  const dot=glow(col,x[2]?.2:.13);dot.position.copy(pts[0]);globe.add(dot);
+  nodes.push({obj:dot,parent:globe,kind,title:'Kỹ năng: '+x[1],body:x[2]?'Đã kích hoạt trong bộ não.':'Sắp bổ sung.',line:x[2]?ln:null,ph:Math.random()*6,skill:1});
+  label(x[1],dot,x[2]?'k':'k o');
+ })}
 }
 function build(){
  if(!window.ddState)return;clear();
@@ -545,7 +562,7 @@ function build(){
   nodes.push({obj:o,kind:'nguoi',title:p.name,body:p.cur?'Người Sếp đang thẩm định.':`Điểm trung bình ${p.avg}/100${p.home?' · Quê '+p.home:''}${p.live?' · Ở '+p.live:''}`});
   label(p.name,o);
  });
- const k=nodes.length-list.length;$('bstat').textContent=`${k} đường hiểu biết · ${list.length} người`;
+ addSkills();const nsk=SK.length,on=SK.filter(x=>x[2]).length;const k=nodes.length-list.length-nsk;$('bstat').textContent=`${on}/${nsk} kỹ năng · ${k} đường hiểu biết · ${list.length} người`;
  $('binfo').hidden=true;
 }
 function resize(){if(!ren)return;const s=$('stage');const w=s.clientWidth,h=s.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
