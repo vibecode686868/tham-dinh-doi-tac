@@ -93,6 +93,12 @@ textarea{width:100%;min-height:80px;padding:10px;border-radius:10px;border:1px s
 .views button,.views button[aria-pressed=false]{border-color:transparent!important;white-space:nowrap;background:transparent;color:var(--gold)}
 .views button[aria-pressed=true]{background:var(--gold)!important;color:var(--red)!important}
 body{padding-bottom:84px}
+@media(min-width:900px){
+ body{padding-bottom:0;padding-left:132px}
+ .views{left:0;top:0;bottom:0;transform:none;flex-direction:column;justify-content:center;gap:10px;width:120px;padding:12px 10px;border-radius:0;border:0;border-right:3px solid var(--gold);box-shadow:4px 0 18px rgba(60,0,0,.25);background:linear-gradient(180deg,#7B0D0D,#5A0808)}
+ .views button,.views button[aria-pressed=false],.views button[aria-pressed=true]{width:100%;white-space:normal;line-height:1.25;min-height:84px;padding:10px 8px;border-radius:14px;border:2px solid var(--gold)!important;font-size:13px;text-align:center}
+ .stage.full{left:0}
+}
 .views button{min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--red);background:#fff;color:var(--red);font-family:"Be Vietnam Pro",sans-serif;font-weight:800;text-transform:uppercase;font-size:14px;cursor:pointer}
 .views button[aria-pressed=true]{background:var(--red);color:var(--gold);border-color:var(--gold)}
 .main{padding-top:58px!important}
