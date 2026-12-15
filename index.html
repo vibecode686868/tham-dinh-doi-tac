@@ -10,6 +10,7 @@
 <style>
 :root{color-scheme:light;--bg:#FBF7EF;--ink:#2A1A12;--mut:#6B5B4E;--line:#EADFCC;--card:#FFFFFF;--red:#7B0D0D;--red2:#A5161A;--gold:#F2C230;--gold2:#D99A00}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Arimo,system-ui,sans-serif;overflow-x:clip;position:relative}
 h1,h2,h3,.verdict b,.tabs button,.grp,.acts button{font-family:"Be Vietnam Pro",system-ui,sans-serif;text-transform:uppercase}
 h1,h2,h3{line-height:1.15;margin:0;font-weight:800;letter-spacing:.01em}
@@ -28,9 +29,10 @@ main,section,footer,header{position:relative;z-index:1}
 .top p{margin:8px 0 0;color:#F3E6D0;max-width:62ch}
 .seal{width:64px;height:64px;border-radius:50%;border:3px solid var(--gold);display:grid;place-items:center;flex:none;background:#5A0808}
 .who{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;width:100%;margin-top:6px}
+.who select{width:100%;padding:11px 12px;border-radius:10px;border:2px solid var(--gold);background:#FFFDF8;color:var(--ink);font-size:16px;min-height:46px}
 .who input{width:100%;padding:11px 12px;border-radius:10px;border:2px solid var(--gold);background:#FFFDF8;color:var(--ink)}
 .who label{font-size:13px;color:#F3E6D0;display:grid;gap:4px}
-.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;padding:58px 18px 10px;align-items:start}
+.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;padding:18px 18px 10px;align-items:start}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
 .tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--gold2);background:#FFFDF8;color:var(--red);cursor:pointer;font-weight:700;font-size:14px}
@@ -84,6 +86,36 @@ textarea{width:100%;min-height:80px;padding:10px;border-radius:10px;border:1px s
 .way .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .way h3{font-size:17px;margin-bottom:6px;color:var(--gold)}
 .way p{margin:0}
+.whoh{grid-column:1/-1;font-family:"Be Vietnam Pro",sans-serif;font-weight:800;text-transform:uppercase;color:var(--gold);font-size:15px;letter-spacing:.04em;margin-top:6px}
+.who .tet{grid-column:1/-1;display:flex;gap:8px;align-items:center;font-size:14px}
+.who .tet input{width:20px;height:20px;accent-color:var(--gold)}
+.views{display:flex;gap:8px;padding-top:50px;flex-wrap:wrap}
+.views button{min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--red);background:#fff;color:var(--red);font-family:"Be Vietnam Pro",sans-serif;font-weight:800;text-transform:uppercase;font-size:14px;cursor:pointer}
+.views button[aria-pressed=true]{background:var(--red);color:var(--gold);border-color:var(--gold)}
+.main{padding-top:18px!important}
+.spirit{padding:14px 18px;border-top:1px solid var(--line);font-size:15px}
+.spirit h4{margin:0 0 8px;font-size:14px;color:var(--red);font-family:"Be Vietnam Pro",sans-serif;text-transform:uppercase}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.sg div{background:#FFF8E6;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.sg small{display:block;color:var(--mut);font-size:12px}.sg b{color:var(--red)}
+.spirit p{margin:8px 0 0}
+.me{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:14px}
+.me input{width:110px;padding:8px;border-radius:8px;border:1px solid var(--line)}
+.brainv{padding:18px 18px 10px}
+.brainv h2{font-size:30px;color:var(--red)}
+.bsub{color:var(--mut);margin:6px 0 14px;max-width:80ch}
+.stage{position:relative;height:min(72vh,640px);min-height:420px;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#2a0808 0%,#120303 55%,#070101 100%);border:2px solid var(--gold2)}
+.stage canvas{width:100%;height:100%;display:block;cursor:grab}
+.blabels{position:absolute;inset:0;pointer-events:none}
+.blabels span{position:absolute;transform:translate(-50%,-140%);color:#fff;font:700 13px Arimo,sans-serif;text-shadow:0 1px 4px #000;white-space:nowrap}
+.blabels span.k{color:#F3E6D0;font-weight:400;font-size:12px;opacity:.85}
+.bstat{position:absolute;top:14px;right:16px;color:#F2C230;font:700 14px "Be Vietnam Pro",sans-serif;text-align:right}
+.bhint{position:absolute;left:16px;bottom:12px;color:#c9b8a5;font-size:13px}
+.binfo{position:absolute;left:16px;top:14px;max-width:min(320px,80%);background:rgba(251,247,239,.96);color:var(--ink);border-top:4px solid var(--gold2);border-radius:10px;padding:12px 14px;font-size:14px}
+.binfo b{display:block;color:var(--red);font-family:"Be Vietnam Pro",sans-serif;text-transform:uppercase;font-size:13px}
+.bload{position:absolute;inset:0;display:grid;place-items:center;color:#F2C230;font-weight:700}
+.blegend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:14px}
+.blegend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 </style>
 </head>
 <body>
@@ -107,14 +139,21 @@ textarea{width:100%;min-height:80px;padding:10px;border-radius:10px;border:1px s
    </div>
   </div>
   <div class="who">
-   <label>Tên người gặp<input id="pname" placeholder="Ví dụ: Anh Minh, CEO công ty X"></label>
+   <div class="whoh">Thông tin ứng viên</div>
+   <label>Họ tên<input id="pname" placeholder="Ví dụ: Nguyễn Văn Minh" autocomplete="off"></label>
+   <label>Ngày sinh<input id="pbirth" type="date"></label>
+   <label>Nơi ở<input id="plive" placeholder="Ví dụ: Cầu Giấy, Hà Nội"></label>
+   <label>Quê quán<input id="phome" placeholder="Ví dụ: Thái Bình"></label>
    <label>Bối cảnh gặp<input id="pctx" placeholder="Ví dụ: Cà phê bàn hợp tác đào tạo AI"></label>
    <label>Ngày gặp<input id="pdate" type="date"></label>
+   <label>Giờ sinh<select id="ptime"><option value="-1">Không rõ</option><option value="0">Tý sớm (00:00–00:59)</option><option value="1">Sửu (01:00–02:59)</option><option value="2">Dần (03:00–04:59)</option><option value="3">Mão (05:00–06:59)</option><option value="4">Thìn (07:00–08:59)</option><option value="5">Tỵ (09:00–10:59)</option><option value="6">Ngọ (11:00–12:59)</option><option value="7">Mùi (13:00–14:59)</option><option value="8">Thân (15:00–16:59)</option><option value="9">Dậu (17:00–18:59)</option><option value="10">Tuất (19:00–20:59)</option><option value="11">Hợi (21:00–22:59)</option><option value="12">Tý muộn (23:00–23:59)</option></select></label>
+   <label>Giới tính<select id="psex"><option value="">Không rõ</option><option value="男">Nam</option><option value="女">Nữ</option></select></label>
   </div>
  </div>
 </header>
 
-<main class="wrap main">
+<nav class="wrap views" aria-label="Chế độ xem"><button id="vEval" aria-pressed="true">Thẩm định</button><button id="vBrain" aria-pressed="false">Bộ não thứ hai 3D</button></nav>
+<main class="wrap main" id="evalView">
  <section aria-label="Quan sát">
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="pane" id="pane"></div>
@@ -129,6 +168,7 @@ textarea{width:100%;min-height:80px;padding:10px;border-radius:10px;border:1px s
    <div><div class="lines" id="lines"></div><div class="legend">Hào 6 ở trên, hào 1 ở dưới</div></div>
    <div><div class="no" id="hno"></div><h3 id="hname">Quẻ chưa thành</h3><p id="hmean"></p><p id="hadv"></p></div>
   </div>
+  <div class="spirit" id="spirit"></div>
   <div class="notes" id="notes"></div>
   <div class="acts">
    <button id="save">Lưu đánh giá</button>
@@ -137,6 +177,20 @@ textarea{width:100%;min-height:80px;padding:10px;border-radius:10px;border:1px s
   </div>
  </aside>
 </main>
+
+<section class="wrap brainv" id="brainView" hidden>
+ <h2>Bộ não thứ hai 3D</h2>
+ <p class="bsub">Khối não sống của Sếp: mỗi điểm sáng là một mảnh hiểu biết về người đang thẩm định, chia theo ba trụ Thực tế, Khoa học và Tâm linh. Các quả cầu bay quanh là những người Sếp đã lưu.</p>
+ <div class="stage" id="stage">
+  <canvas id="bc"></canvas>
+  <div class="blabels" id="blabels"></div>
+  <div class="bstat" id="bstat"></div>
+  <div class="bhint">Kéo để xoay · cuộn để phóng to · bấm vào điểm sáng để xem</div>
+  <div class="binfo" id="binfo" hidden></div>
+  <div class="bload" id="bload">Đang nạp khối não...</div>
+ </div>
+ <div class="blegend"><span><i style="background:#F2C230"></i>Thực tế: 5 tiêu chí quan sát</span><span><i style="background:#7ED957"></i>Khoa học: biểu hiện hành vi</span><span><i style="background:#E0457B"></i>Tâm linh: quẻ, can chi, mệnh, số chủ đạo</span><span><i style="background:#B794F6"></i>Người đã thẩm định</span></div>
+</section>
 
 <section class="wrap hist">
  <h2>Những người Sếp đã đánh giá</h2>
@@ -147,10 +201,12 @@ textarea{width:100%;min-height:80px;padding:10px;border-radius:10px;border:1px s
  <div class="wrap">
   <div><h3>Cách quẻ được lập</h3><p>Mỗi hào là một tiêu chí, từ dưới lên: Minh bạch (nền móng), Tâm, Tài, Hào phóng, Tầm, Thần khí. Điểm từ 55 trở lên là hào dương (liền), dưới 55 là hào âm (đứt). Sáu hào ghép thành một trong 64 quẻ.</p></div>
   <div><h3>Đọc kết quả thế nào</h3><p>Quẻ ở đây là lăng kính để chiêm nghiệm, không phải lời phán chắc chắn. Kết quả chỉ tốt bằng những gì Sếp quan sát thật, và một lần gặp chưa đủ để biết một con người.</p></div>
+  <div><h3>Nguồn lá số</h3><p>Âm lịch, bát tự và lá số tử vi được lập bằng thư viện mã nguồn mở iztro (SylarLong/iztro, giấy phép MIT). Lá số là tham khảo, không phải lời phán định.</p></div>
   <div><h3>Đường dài mới biết ngựa hay</h3><p>Hãy đánh giá lại sau vài lần làm việc. Chữ tín trong việc nhỏ và cách họ cư xử lúc khó khăn nói nhiều hơn ấn tượng ban đầu.</p></div>
  </div>
 </footer>
 
+<script src="iztro.min.js"></script>
 <script>
 {
 const C=[['mb','Minh bạch'],['tam','Tâm'],['tai','Tài'],['hp','Hào phóng'],['tam2','Tầm']];
@@ -315,6 +371,37 @@ function render(){
  const esc=t=>t.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
  $('notes').innerHTML=(good.length?`<h4>Điểm sáng</h4><ul>${good.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:'')+(bad.length?`<h4>Điểm cần kiểm chứng</h4><ul>${bad.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:'')+(weak.length?`<h4>Lần gặp sau, hãy để ý</h4><ul>${weak.map(w=>`<li>${esc(w)}: ${tip(w)}</li>`).join('')}</ul>`:'');
 }
+const CAN=['Giáp','Ất','Bính','Đinh','Mậu','Kỷ','Canh','Tân','Nhâm','Quý'];
+const CHI=['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
+const GIAP=['Chuột','Trâu','Hổ','Mèo','Rồng','Rắn','Ngựa','Dê','Khỉ','Gà','Chó','Lợn'];
+const NA=[['Hải Trung Kim','Kim'],['Lư Trung Hỏa','Hỏa'],['Đại Lâm Mộc','Mộc'],['Lộ Bàng Thổ','Thổ'],['Kiếm Phong Kim','Kim'],['Sơn Đầu Hỏa','Hỏa'],['Giản Hạ Thủy','Thủy'],['Thành Đầu Thổ','Thổ'],['Bạch Lạp Kim','Kim'],['Dương Liễu Mộc','Mộc'],['Tuyền Trung Thủy','Thủy'],['Ốc Thượng Thổ','Thổ'],['Tích Lịch Hỏa','Hỏa'],['Tùng Bách Mộc','Mộc'],['Trường Lưu Thủy','Thủy'],['Sa Trung Kim','Kim'],['Sơn Hạ Hỏa','Hỏa'],['Bình Địa Mộc','Mộc'],['Bích Thượng Thổ','Thổ'],['Kim Bạch Kim','Kim'],['Phú Đăng Hỏa','Hỏa'],['Thiên Hà Thủy','Thủy'],['Đại Trạch Thổ','Thổ'],['Thoa Xuyến Kim','Kim'],['Tang Đố Mộc','Mộc'],['Đại Khê Thủy','Thủy'],['Sa Trung Thổ','Thổ'],['Thiên Thượng Hỏa','Hỏa'],['Thạch Lựu Mộc','Mộc'],['Đại Hải Thủy','Thủy']];
+const SINH={Kim:'Thủy',Thủy:'Mộc',Mộc:'Hỏa',Hỏa:'Thổ',Thổ:'Kim'},KHAC={Kim:'Mộc',Mộc:'Thổ',Thổ:'Thủy',Thủy:'Hỏa',Hỏa:'Kim'};
+const SO={1:'Tiên phong, tự lập, thích dẫn dắt.',2:'Hòa hợp, tinh tế, giỏi phối hợp.',3:'Sáng tạo, giao tiếp tốt, lạc quan.',4:'Chắc chắn, kỷ luật, thực tế.',5:'Tự do, linh hoạt, thích trải nghiệm.',6:'Trách nhiệm, chăm lo, coi trọng gia đình.',7:'Trầm tư, phân tích, đi tìm chiều sâu.',8:'Tham vọng, giỏi quản trị và tài chính.',9:'Nhân ái, bao dung, sống vì cộng đồng.',11:'Trực giác mạnh, truyền cảm hứng.',22:'Kiến tạo lớn, biến tầm nhìn thành hiện thực.',33:'Người thầy, phụng sự bằng tình thương.'};
+function canchi(y){const i=((y-4)%60+60)%60;return {can:CAN[i%10],chi:CHI[i%12],giap:GIAP[i%12],na:NA[Math.floor(i/2)]}}
+function lifepath(d){let n=d.replace(/\D/g,'').split('').reduce((a,b)=>a+ +b,0);while(n>9&&![11,22,33].includes(n))n=String(n).split('').reduce((a,b)=>a+ +b,0);return n}
+function rel(a,b){if(a===b)return['Bình hòa','Cùng hành, dễ hiểu nhau nhưng cần bổ sung cho nhau.'];if(SINH[a]===b)return['Sếp sinh cho họ','Sếp nâng đỡ họ; cần đề phòng mình cho đi nhiều hơn nhận.'];if(SINH[b]===a)return['Họ sinh cho Sếp','Họ hỗ trợ, bồi đắp cho Sếp. Quan hệ thuận.'];if(KHAC[a]===b)return['Sếp khắc họ','Sếp dễ lấn át; nên trao quyền rõ ràng.'];return['Họ khắc Sếp','Dễ va chạm; cần thỏa thuận kỹ và có người trung gian.']}
+function spiritData(){
+ const b=$('pbirth').value;if(!b)return null;
+ let y=+b.slice(0,4),c=canchi(y),tz=null;const ti=+$('ptime').value,sex=$('psex').value;
+ if(window.iztro){try{const a=iztro.astro.bySolar(b,ti>=0?ti:6,sex||'男',true,'vi-VN');const py=a.chineseDate.split(' - ')[0];
+  for(let i=0;i<60;i++)if(CAN[i%10]+' '+CHI[i%12]===py){c={can:CAN[i%10],chi:CHI[i%12],giap:GIAP[i%12],na:NA[Math.floor(i/2)]};break}
+  const ld=a.lunarDate.match(/(\d{4})/);if(ld)y=+ld[1];
+  const pil=a.chineseDate.split(' - ');
+  tz={lunar:a.lunarDate,tru:ti>=0?pil:pil.slice(0,3),full:ti>=0&&!!sex};
+  if(tz.full){const m=a.palaces.find(p=>p.earthlyBranch===a.earthlyBranchOfSoulPalace);tz.cuc=a.fiveElementsClass;tz.soul=a.soul;tz.body=a.body;tz.menh=m?m.majorStars.map(x=>x.name+(x.brightness?' ('+x.brightness+')':'')):[];}
+ }catch(e){tz=null}}
+ const lp=lifepath(b);
+ let me=null;try{me=+localStorage.getItem('dd_me')||null}catch(e){}
+ const mr=me?rel(canchi(me).na[1],c.na[1]):null;
+ return {y,c,lp,me,mr,tz};
+}
+function spirit(){
+ const d=spiritData();const el=$('spirit');
+ const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+ if(!d){el.innerHTML='<h4>Trụ tâm linh</h4><p>Nhập ngày sinh của ứng viên để xem tuổi can chi, mệnh ngũ hành và số chủ đạo.</p>';return}
+ let meVal='';try{meVal=localStorage.getItem('dd_me')||''}catch(e){}
+ el.innerHTML=`<h4>Trụ tâm linh</h4><div class="sg"><div><small>Tuổi âm lịch</small><b>${d.c.can} ${d.c.chi}</b> (${d.y})</div><div><small>Con giáp</small><b>${d.c.giap}</b></div><div><small>Mệnh nạp âm</small><b>${d.c.na[0]}</b> · hành ${d.c.na[1]}</div><div><small>Số chủ đạo</small><b>${d.lp}</b></div></div><p>Số ${d.lp}: ${SO[d.lp]||''}</p>`+(d.tz?`<p><b>${esc(d.tz.lunar)}.</b> Bát tự: ${esc(d.tz.tru.join(' · '))}${d.tz.tru.length<4?' (chưa có trụ giờ vì chưa rõ giờ sinh)':''}</p>`+(d.tz.full?`<div class="sg" style="margin-top:8px"><div><small>Cung Mệnh</small><b>${esc(d.tz.menh.join(', ')||'Vô chính diệu')}</b></div><div><small>Cục</small><b>${esc(d.tz.cuc)}</b></div><div><small>Mệnh chủ · Thân chủ</small><b>${esc(d.tz.soul)} · ${esc(d.tz.body)}</b></div></div>`:'<p>Nhập thêm giờ sinh và giới tính để lập lá số tử vi.</p>'):'')+(d.mr?`<p><b>Ngũ hành với Sếp:</b> ${d.mr[0]}. ${d.mr[1]}</p>`:'')+`<label class="me">Năm sinh âm lịch của Sếp <input id="meY" inputmode="numeric" maxlength="4" value="${esc(meVal)}" placeholder="VD 1980"></label>`;
+}
 function tip(w){return {'Minh bạch':'đề nghị ghi thỏa thuận thành văn bản và xem phản ứng.','Tâm':'xem họ cư xử với người không mang lại lợi ích cho họ.','Tài':'nhờ họ giải một vấn đề cụ thể và xem cách họ làm.','Hào phóng':'xem họ chia phần cho đội ngũ và người giới thiệu ra sao.','Tầm':'hỏi họ muốn tổ chức của mình ra sao sau 5 năm.'}[w]}
 
 function load(){try{return JSON.parse(localStorage.getItem('dd_partners')||'[]')}catch(e){return []}}
@@ -329,20 +416,119 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('pane').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;e.target.checked?checked.add(id):checked.delete(id);render()});
 $('save').addEventListener('click',()=>{
  if(checked.size<6){$('save').textContent='Cần ít nhất 6 biểu hiện';setTimeout(()=>$('save').textContent='Lưu đánh giá',1600);return}
- const a=load();a.unshift({name:$('pname').value.trim(),ctx:$('pctx').value.trim(),date:$('pdate').value,note:$('note').value,ids:[...checked],num:last.num,avg:last.avg,at:Date.now()});
+ const a=load();a.unshift({name:$('pname').value.trim(),birth:$('pbirth').value,time:$('ptime').value,sex:$('psex').value,live:$('plive').value.trim(),home:$('phome').value.trim(),ctx:$('pctx').value.trim(),date:$('pdate').value,note:$('note').value,ids:[...checked],num:last.num,avg:last.avg,at:Date.now()});
  $('save').textContent=store(a)?'Đã lưu':'Trình duyệt không cho lưu';setTimeout(()=>$('save').textContent='Lưu đánh giá',1600);hist();
 });
 $('hist').addEventListener('click',e=>{const b=e.target.closest('.hc');if(!b)return;const p=load()[+b.dataset.i];if(!p)return;
- $('pname').value=p.name||'';$('pctx').value=p.ctx||'';$('pdate').value=p.date||'';$('note').value=p.note||'';checked=new Set(p.ids||[]);pane();render();window.scrollTo({top:0,behavior:'smooth'})});
-$('reset').addEventListener('click',()=>{checked.clear();$('pname').value='';$('pctx').value='';$('note').value='';$('pdate').value=today();pane();render()});
+ $('pname').value=p.name||'';$('pbirth').value=p.birth||'';$('ptime').value=p.time??'-1';$('psex').value=p.sex||'';$('plive').value=p.live||'';$('phome').value=p.home||'';spirit();$('pctx').value=p.ctx||'';$('pdate').value=p.date||'';$('note').value=p.note||'';checked=new Set(p.ids||[]);pane();render();window.scrollTo({top:0,behavior:'smooth'})});
+$('reset').addEventListener('click',()=>{checked.clear();$('pname').value='';$('pbirth').value='';$('ptime').value='-1';$('psex').value='';$('plive').value='';$('phome').value='';spirit();$('pctx').value='';$('note').value='';$('pdate').value=today();pane();render()});
 $('copy').addEventListener('click',async()=>{
  const r=last,h=H[r.num];
- const txt=`Thẩm định đối tác: ${$('pname').value||'(chưa đặt tên)'}\nBối cảnh: ${$('pctx').value}\nNgày: ${$('pdate').value}\n${$('verdict').innerText}\n`+C.map(([k,n])=>`${n}: ${r.sc[k]}`).join(' · ')+` · Thần khí: ${r.khi}\n`+(checked.size>=6?`Quẻ số ${r.num} ${h[0]}: ${h[1]} ${h[2]}\n`:'')+($('note').value?`Ghi chú: ${$('note').value}`:'');
+ const sd=spiritData();const txt=`Thẩm định đối tác: ${$('pname').value||'(chưa đặt tên)'}\nNgày sinh: ${$('pbirth').value} · Nơi ở: ${$('plive').value} · Quê quán: ${$('phome').value}\n`+(sd?`Tuổi ${sd.c.can} ${sd.c.chi}, mệnh ${sd.c.na[0]}, số chủ đạo ${sd.lp}\n`+(sd.tz?`Bát tự: ${sd.tz.tru.join(' · ')}\n`+(sd.tz.full?`Cung Mệnh: ${sd.tz.menh.join(', ')||'Vô chính diệu'} · ${sd.tz.cuc}\n`:''):''):'')+`Bối cảnh: ${$('pctx').value}\nNgày: ${$('pdate').value}\n${$('verdict').innerText}\n`+C.map(([k,n])=>`${n}: ${r.sc[k]}`).join(' · ')+` · Thần khí: ${r.khi}\n`+(checked.size>=6?`Quẻ số ${r.num} ${h[0]}: ${h[1]} ${h[2]}\n`:'')+($('note').value?`Ghi chú: ${$('note').value}`:'');
  try{await navigator.clipboard.writeText(txt);$('copy').textContent='Đã sao chép'}catch(e){$('copy').textContent='Không sao chép được'}
  setTimeout(()=>$('copy').textContent='Sao chép kết quả',1600);
 });
 $('pdate').value=today();
-tabs();pane();render();hist();
+for(const id of ['pbirth','ptime','psex'])$(id).addEventListener('change',()=>{spirit();window.brainRefresh&&window.brainRefresh()});
+$('spirit').addEventListener('input',e=>{if(e.target.id!=='meY')return;const v=e.target.value.trim();if(v.length===4||v===''){try{v?localStorage.setItem('dd_me',v):localStorage.removeItem('dd_me')}catch(x){}const pos=e.target.selectionStart;spirit();const n=$('meY');n.focus();n.setSelectionRange(pos,pos)}});
+$('vEval').addEventListener('click',()=>view(false));$('vBrain').addEventListener('click',()=>view(true));
+function view(b){$('vEval').setAttribute('aria-pressed',!b);$('vBrain').setAttribute('aria-pressed',b);$('evalView').hidden=b;$('brainView').hidden=!b;if(b)window.brainOpen&&window.brainOpen()}
+window.ddState=()=>({name:$('pname').value.trim(),r:last,n:checked.size,sig:all.filter(x=>checked.has(x.s[0])).map(x=>({t:x.s[1],ch:x.ch.name,neg:isNeg(x.s)})),sp:spiritData(),hx:H[last.num],people:load(),C});
+tabs();pane();render();hist();spirit();
+}
+</script>
+<script>
+{
+let ready=false,scene,cam,ren,ctl,brain,nodes=[],people=[],lines,labels=[],ray,mouse,t0=0;
+const $=id=>document.getElementById(id);
+const COL={thuc:0xF2C230,khoa:0x7ED957,tam:0xE0457B,nguoi:0xB794F6};
+function load(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+window.brainOpen=async()=>{
+ if(!ready){
+  try{
+   await load('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js');
+   await load('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js');
+  }catch(e){$('bload').textContent='Không nạp được thư viện 3D. Hãy kiểm tra mạng và tải lại trang.';return}
+  init();ready=true;$('bload').hidden=true;
+ }
+ build();resize();
+};
+window.brainRefresh=()=>{if(ready)build()};
+function init(){
+ const c=$('bc');
+ ren=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));
+ scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(50,1,.1,100);cam.position.set(0,.5,4.7);
+ ctl=new THREE.OrbitControls(cam,c);ctl.enableDamping=true;ctl.autoRotate=!matchMedia('(prefers-reduced-motion:reduce)').matches;ctl.autoRotateSpeed=.6;ctl.minDistance=3;ctl.maxDistance=12;
+ // stars
+ const sg=new THREE.BufferGeometry(),sp=[];for(let i=0;i<700;i++){const r=20+Math.random()*20,a=Math.random()*6.283,b=Math.acos(2*Math.random()-1);sp.push(r*Math.sin(b)*Math.cos(a),r*Math.cos(b),r*Math.sin(b)*Math.sin(a))}
+ sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xF3E6D0,size:.06,transparent:true,opacity:.7})));
+ // brain point cloud
+ const g=new THREE.BufferGeometry(),p=[],col=[];const cA=new THREE.Color(COL.thuc),cB=new THREE.Color(COL.khoa),cC=new THREE.Color(COL.tam),tmp=new THREE.Color();
+ for(let i=0;i<3200;i++){
+  let u=Math.random()*2-1,th=Math.random()*6.283,s=Math.sqrt(1-u*u);let x=s*Math.cos(th),y=u,z=s*Math.sin(th);
+  const r=.86+Math.random()*.14+.05*Math.sin(x*9)*Math.cos(y*8)*Math.sin(z*7);
+  x*=1.35*r;y*=1.0*r;z*=1.12*r;if(y<-.55)y=-.55-(y+.55)*.3;
+  z+=Math.sign(z||1)*.08; if(Math.abs(z)<.1&&y>.2)continue;
+  p.push(x,y,z);
+  const f=(x+1.35)/2.7; if(f>.62)tmp.copy(cA);else if(f>.36)tmp.copy(cB);else tmp.copy(cC);
+  tmp.lerp(new THREE.Color(0xffffff),Math.random()*.25);col.push(tmp.r,tmp.g,tmp.b);
+ }
+ g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+ brain=new THREE.Points(g,new THREE.PointsMaterial({size:.035,vertexColors:true,transparent:true,opacity:.85,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(brain);
+ ray=new THREE.Raycaster();mouse=new THREE.Vector2();
+ c.addEventListener('click',pick);
+ new ResizeObserver(resize).observe($('stage'));
+ requestAnimationFrame(loop);
+}
+function glow(color,size){const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d');const gr=x.createRadialGradient(32,32,0,32,32,32);const c=new THREE.Color(color);const rgb=`${c.r*255|0},${c.g*255|0},${c.b*255|0}`;gr.addColorStop(0,`rgba(255,255,255,1)`);gr.addColorStop(.25,`rgba(${rgb},.9)`);gr.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=gr;x.fillRect(0,0,64,64);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthWrite:false,blending:THREE.AdditiveBlending}));sp.scale.set(size,size,1);return sp}
+function clear(){for(const n of nodes)scene.remove(n.obj);for(const p of people)scene.remove(p.obj),scene.remove(p.ring);if(lines)scene.remove(lines);nodes=[];people=[];$('blabels').innerHTML='';labels=[]}
+function addNode(kind,title,body,pos,size){const o=glow(COL[kind],size);o.position.copy(pos);scene.add(o);const n={obj:o,kind,title,body};nodes.push(n);return n}
+function region(kind,i,n){const ang=(i/Math.max(n,1))*Math.PI*1.6-0.8;const x=kind==='thuc'?.85:kind==='khoa'?0:-.85;return new THREE.Vector3(x+Math.sin(ang*3)*.18,Math.sin(ang)*.62,Math.cos(ang)*.78)}
+function label(text,obj,k){const s=document.createElement('span');s.textContent=text;if(k)s.className='k';$('blabels').appendChild(s);labels.push({el:s,obj})}
+function build(){
+ if(!window.ddState)return;clear();
+ const st=window.ddState(),r=st.r;
+ const crit=st.C.map(([k,n])=>[n,r.sc[k]]).concat([['Thần khí',r.khi]]);
+ crit.forEach(([n,v],i)=>{const o=addNode('thuc',n+': '+v+'/100',v>=55?'Đang ở mức vững (hào dương).':'Còn yếu, cần quan sát thêm (hào âm).',region('thuc',i,crit.length),.18+v/400);label(n,o.obj,1)});
+ st.sig.forEach((x,i)=>{addNode('khoa',x.ch+(x.neg?' · cần lưu ý':' · tích cực'),x.t,region('khoa',i,st.sig.length),x.neg?.2:.17)});
+ const tl=[];
+ if(st.n>=6)tl.push(['Quẻ '+st.hx[0],st.hx[1]+' '+st.hx[2]]);
+ if(st.sp){tl.push(['Tuổi '+st.sp.c.can+' '+st.sp.c.chi,'Con giáp '+st.sp.c.giap+', năm '+st.sp.y+'.']);tl.push(['Mệnh '+st.sp.c.na[0],'Hành '+st.sp.c.na[1]+'.'+(st.sp.mr?' Với Sếp: '+st.sp.mr[0]+'. '+st.sp.mr[1]:'')]);tl.push(['Số chủ đạo '+st.sp.lp,'Thần số học theo ngày sinh dương lịch.']);if(st.sp.tz){tl.push(['Bát tự',st.sp.tz.tru.join(' · ')]);if(st.sp.tz.full)tl.push(['Cung Mệnh: '+(st.sp.tz.menh.join(', ')||'Vô chính diệu'),st.sp.tz.cuc+'. Mệnh chủ '+st.sp.tz.soul+', Thân chủ '+st.sp.tz.body+'.'])}}
+ tl.forEach(([t,b],i)=>{const o=addNode('tam',t,b,region('tam',i,tl.length),.3);label(t,o.obj,1)});
+ // links from centre hub
+ const hub=new THREE.Vector3(0,.05,0),lp=[];for(const n of nodes)lp.push(hub.x,hub.y,hub.z,n.obj.position.x,n.obj.position.y,n.obj.position.z);
+ // people orbiting
+ const list=[{name:st.name||'Ứng viên hiện tại',cur:true,avg:r.avg}].concat(st.people.slice(0,14).map(p=>({name:p.name||'Chưa đặt tên',avg:p.avg,num:p.num,birth:p.birth,home:p.home,live:p.live})));
+ list.forEach((p,i)=>{
+  const R=2.3+(i%4)*.35,tilt=(i*0.7)%1.4-.7,ph=i*2.1;
+  const o=glow(p.cur?0xffd76a:COL.nguoi,p.cur?.55:.38);scene.add(o);
+  const curve=new THREE.EllipseCurve(0,0,R,R*.92);const pts=curve.getPoints(90).map(v=>new THREE.Vector3(v.x,0,v.y));
+  const ring=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:p.cur?0xF2C230:0x8a6bd6,transparent:true,opacity:.35}));ring.rotation.x=tilt;ring.rotation.z=tilt*.5;scene.add(ring);
+  const pp={obj:o,ring,R,tilt,ph,speed:.12+.04*(i%3),cur:p.cur,data:p};people.push(pp);
+  nodes.push({obj:o,kind:'nguoi',title:p.name,body:p.cur?'Người Sếp đang thẩm định.':`Điểm trung bình ${p.avg}/100${p.home?' · Quê '+p.home:''}${p.live?' · Ở '+p.live:''}`});
+  label(p.name,o);
+ });
+ lines=new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(lp,3)),new THREE.LineBasicMaterial({color:0xF3E6D0,transparent:true,opacity:.12}));scene.add(lines);
+ $('bstat').textContent=`${nodes.length-list.length} điểm hiểu biết · ${list.length} người · ${nodes.length-list.length} liên kết`;
+ $('binfo').hidden=true;
+}
+function resize(){if(!ren)return;const s=$('stage');const w=s.clientWidth,h=s.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+function loop(t){
+ requestAnimationFrame(loop);if($('brainView').hidden)return;
+ const tt=t/1000;
+ for(const p of people){const a=p.ph+tt*p.speed;const v=new THREE.Vector3(Math.cos(a)*p.R,0,Math.sin(a)*p.R*.92);v.applyEuler(new THREE.Euler(p.tilt,0,p.tilt*.5));p.obj.position.copy(v)}
+ brain.rotation.y=Math.sin(tt*.2)*.05;
+ ctl.update();ren.render(scene,cam);
+ const s=$('stage'),w=s.clientWidth,h=s.clientHeight;
+ for(const l of labels){const v=l.obj.position.clone().project(cam);if(v.z>1){l.el.style.display='none';continue}l.el.style.display='';l.el.style.left=((v.x+1)/2*w)+'px';l.el.style.top=((1-v.y)/2*h)+'px'}
+}
+function pick(e){
+ const b=$('bc').getBoundingClientRect();mouse.x=(e.clientX-b.left)/b.width*2-1;mouse.y=-(e.clientY-b.top)/b.height*2+1;
+ let best=null,bd=1e9;for(const n of nodes){const v=n.obj.position.clone().project(cam);const dx=(v.x-mouse.x)*b.width/2,dy=(v.y-mouse.y)*b.height/2,d=Math.hypot(dx,dy);if(d<bd){bd=d;best=n}}
+ const box=$('binfo');if(!best||bd>26){box.hidden=true;return}
+ const tag={thuc:'Trụ thực tế',khoa:'Trụ khoa học',tam:'Trụ tâm linh',nguoi:'Người'}[best.kind];
+ box.innerHTML='';const b1=document.createElement('b');b1.textContent=tag;const h=document.createElement('div');h.style.fontWeight='700';h.textContent=best.title;const p=document.createElement('div');p.textContent=best.body;box.append(b1,h,p);box.hidden=false;
+}
 }
 </script>
 </body>
