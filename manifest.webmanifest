@@ -1,0 +1,18 @@
+{
+  "name": "Thẩm định đối tác theo vũ trụ quan",
+  "short_name": "Thẩm định",
+  "description": "Đánh giá đối tác theo 5 tiêu chí Tâm, Tầm, Tài, Hào phóng, Minh bạch, kết hợp Kinh Dịch, tử vi, bát tự và Bộ não thứ hai 3D.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#7B0D0D",
+  "theme_color": "#7B0D0D",
+  "lang": "vi",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
