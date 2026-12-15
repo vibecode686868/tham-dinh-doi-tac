@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thẩm định đối tác theo Đạo Dịch</title>
+<meta name="claude:search" content="Công cụ đánh giá đối tác khi gặp lần đầu: tick các biểu hiện quan sát được về ánh mắt, lời nói, ngôn ngữ cơ thể, hành động và thần khí. Ứng dụng chấm 5 tiêu chí Tâm, Tầm, Tài, Hào phóng, Minh bạch rồi lập một quẻ Kinh Dịch làm lăng kính chiêm nghiệm. Thuộc bộ ứng dụng KING EAGLE. Giống một bảng chấm điểm đối tác kết hợp gieo quẻ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Arimo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1A1A1A;--ink:#F4F4F5;--mut:#9CA3AF;--line:#3A3A3A;--card:#262626;--gold:#F5C518;--red:#F26B5B;--jade:#F5C518;--band:#0D0D0D}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Arimo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--gold)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button,input,textarea{font:inherit;font-size:16px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:#F4F4F5;padding:26px 0 22px;border-bottom:3px solid var(--gold)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(30px,5vw,52px)}
+.top p{margin:8px 0 0;color:#9CA3AF;max-width:60ch}
+.seal{width:62px;height:62px;border-radius:8px;background:var(--gold);color:#0D0D0D;display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:14px;line-height:1.1;text-align:center;flex:none}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;width:100%;margin-top:6px}
+.who input{width:100%;padding:11px 12px;border-radius:8px;border:1px solid #3A3A3A;background:#262626;color:#F4F4F5}
+.who label{font-size:13px;color:#9CA3AF;display:grid;gap:4px}
+</style>
+<header class="top">
+ <div class="wrap">
+  <div style="display:flex;gap:16px;align-items:center">
+   <div class="seal" aria-hidden="true">KING<br>EAGLE</div>
+   <div>
+    <h1>Thẩm định đối tác theo Đạo Dịch</h1>
+    <p>Tick những biểu hiện Sếp thực sự quan sát được. Ứng dụng chấm 5 tiêu chí Tâm, Tầm, Tài, Hào phóng, Minh bạch và lập một quẻ để chiêm nghiệm.</p>
+   </div>
+  </div>
+  <div class="who">
+   <label>Tên người gặp<input id="pname" placeholder="Ví dụ: Anh Minh, CEO công ty X"></label>
+   <label>Bối cảnh gặp<input id="pctx" placeholder="Ví dụ: Cà phê bàn hợp tác đào tạo AI"></label>
+   <label>Ngày gặp<input id="pdate" type="date"></label>
+  </div>
+ </div>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;padding:24px 0 10px;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.tabs button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--gold);color:#0D0D0D;border-color:var(--gold)}
+.tabs .n{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:#0D0D0D;color:var(--gold);font-size:12px}
+.pane{margin-top:14px}
+.pane h2{font-size:30px}
+.pane .hint{color:var(--mut);margin:6px 0 12px;font-size:15px}
+.grp{font-size:13px;font-weight:700;color:var(--mut);margin:14px 0 6px}
+.sig{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;background:var(--card)}
+.sig input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--jade)}
+.sig.neg input{accent-color:var(--red)}
+.sig:has(input:checked){background:#2e2a1a;border-color:var(--gold)}
+.sig.neg:has(input:checked){background:#2e1f1d;border-color:var(--red)}
+.sig small{display:block;color:var(--mut);font-size:13px}
+textarea{width:100%;min-height:80px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+</style>
+<main class="wrap main">
+ <section aria-label="Quan sát">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="pane" id="pane"></div>
+  <div class="grp">Ghi chú thêm của Sếp</div>
+  <textarea id="note" placeholder="Điều Sếp ấn tượng nhất, câu nói đáng nhớ, điểm cần kiểm chứng..."></textarea>
+ </section>
+
+<style>
+.res{position:sticky;top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+@media(max-width:900px){.res{position:static}}
+.verdict{padding:16px 18px;background:var(--gold);color:#0D0D0D}
+.verdict.warn{background:#E08A1E;color:#0D0D0D}.verdict.bad{background:#C0392B;color:#fff}.verdict.idle{background:#3A3A3A;color:#F4F4F5}
+.verdict b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:28px;line-height:1.1}
+.verdict span{font-size:14px;opacity:.92}
+.bars{padding:14px 18px;display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:10px;border-radius:5px;background:#0D0D0D;overflow:hidden}
+.bar i em{display:block;height:100%;background:var(--jade);transition:width .3s}
+.bar.low i em{background:var(--red)}
+.bar b{text-align:right}
+.hex{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:16px 18px;border-top:1px solid var(--line);align-items:start}
+.lines{display:grid;gap:7px}
+.ln{height:11px;display:flex;gap:12px}
+.ln span{flex:1;background:var(--gold);border-radius:2px}
+.ln.y span:nth-child(2){display:none}
+.hex h3{font-size:28px}
+.hex .no{color:var(--mut);font-weight:700;font-size:13px}
+.hex p{margin:6px 0 0;font-size:15px}
+.legend{font-size:12px;color:var(--mut);margin-top:6px}
+.notes{padding:0 18px 14px;font-size:15px}
+.notes ul{margin:6px 0 0;padding-left:20px}
+.notes h4{margin:12px 0 0;font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 18px}
+.acts button{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--gold);background:var(--gold);color:#0D0D0D;font-weight:700;cursor:pointer}
+.acts button.ghost{background:transparent;color:var(--gold)}
+</style>
+ <aside class="res" aria-live="polite">
+  <div class="verdict idle" id="verdict"><b>Chưa đủ quan sát</b><span>Hãy tick ít nhất 6 biểu hiện để có đánh giá.</span></div>
+  <div class="bars" id="bars"></div>
+  <div class="hex">
+   <div><div class="lines" id="lines"></div><div class="legend">Hào 6 ở trên, hào 1 ở dưới</div></div>
+   <div><div class="no" id="hno"></div><h3 id="hname">Quẻ chưa thành</h3><p id="hmean"></p><p id="hadv"></p></div>
+  </div>
+  <div class="notes" id="notes"></div>
+  <div class="acts">
+   <button id="save">Lưu đánh giá</button>
+   <button class="ghost" id="copy">Sao chép kết quả</button>
+   <button class="ghost" id="reset">Làm mới</button>
+  </div>
+ </aside>
+</main>
+
+<style>
+.hist{padding:10px 0 20px}
+.hist h2{font-size:30px;margin-bottom:12px}
+.hl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.hc{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--card);cursor:pointer;text-align:left;color:var(--ink);min-height:44px}
+.hc b{display:block}.hc small{color:var(--mut)}
+.empty{color:var(--mut)}
+.way{background:var(--band);border-top:3px solid var(--gold);padding:22px 0 30px;font-size:15px}
+.way .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.way h3{font-size:20px;margin-bottom:6px}
+.way p{margin:0;color:var(--mut)}
+</style>
+<section class="wrap hist">
+ <h2>Những người Sếp đã đánh giá</h2>
+ <div class="hl" id="hist"><p class="empty">Chưa có đánh giá nào được lưu trên trình duyệt này.</p></div>
+</section>
+
+<footer class="way">
+ <div class="wrap">
+  <div><h3>Cách quẻ được lập</h3><p>Mỗi hào là một tiêu chí, từ dưới lên: Minh bạch (nền móng), Tâm, Tài, Hào phóng, Tầm, Thần khí. Điểm từ 55 trở lên là hào dương (liền), dưới 55 là hào âm (đứt). Sáu hào ghép thành một trong 64 quẻ.</p></div>
+  <div><h3>Đọc kết quả thế nào</h3><p>Quẻ ở đây là lăng kính để chiêm nghiệm, không phải lời phán chắc chắn. Kết quả chỉ tốt bằng những gì Sếp quan sát thật, và một lần gặp chưa đủ để biết một con người.</p></div>
+  <div><h3>Đường dài mới biết ngựa hay</h3><p>Hãy đánh giá lại sau vài lần làm việc. Chữ tín trong việc nhỏ và cách họ cư xử lúc khó khăn nói nhiều hơn ấn tượng ban đầu.</p></div>
+ </div>
+</footer>
+
+<script>
+{
+const C=[['mb','Minh bạch'],['tam','Tâm'],['tai','Tài'],['hp','Hào phóng'],['tam2','Tầm']];
+const CH=[
+{id:'mat',name:'Ánh mắt',hint:'Ánh mắt cho thấy sự thật lòng và mức độ chú tâm.',s:[
+['m1','Nhìn thẳng, ổn định khi trò chuyện','Không né tránh, không soi xét',{tam:1,mb:1}],
+['m2','Chú tâm nhìn khi người khác đang nói','Dấu hiệu biết lắng nghe',{tai:1,tam:.5}],
+['m3','Ánh mắt ấm áp, cười bằng mắt khi chào hỏi','Thiện ý tự nhiên',{hp:1,tam:.5}],
+['m4','Né ánh mắt khi bàn tiền bạc, điều khoản','',{mb:-1.5}],
+['m5','Liếc dò xét đồ dùng, vị thế của người khác','Đánh giá người qua vật',{tam:-1,tam2:-.5}],
+['m6','Mắt dán vào điện thoại khi người khác nói','',{tai:-1,tam:-.5}]]},
+{id:'loi',name:'Lời nói',hint:'Nghe nội dung, cách xưng hô và những điều họ né.',s:[
+['l1','Nói về mục tiêu chung và giá trị cho khách hàng','',{tam2:1.5}],
+['l2','Nói rõ con số, điều kiện, sẵn sàng ghi thành văn bản','',{mb:1.5}],
+['l3','Hay dùng chữ chúng ta, ghi nhận công người khác','',{hp:1,tam:.5}],
+['l4','Thẳng thắn nhận điều mình chưa biết','Dấu hiệu khiêm và thật',{tai:1,mb:.5}],
+['l5','Hứa hẹn quá đà, lợi nhuận nghe quá tốt','',{mb:-1.5,tam:-.5}],
+['l6','Nói xấu đối tác cũ hoặc người vắng mặt','',{tam:-1.5}],
+['l7','Khoe quen biết lớn, khoe tài sản','',{tam2:-1,tai:-.5}],
+['l8','Trả lời vòng vo khi được hỏi chi tiết','',{mb:-1.5}]]},
+{id:'than',name:'Ngôn ngữ cơ thể',hint:'Cơ thể thường thật hơn lời nói.',s:[
+['b1','Tư thế cởi mở, hướng về phía người đối diện','',{tam:1}],
+['b2','Bình tĩnh, không gay gắt khi bị hỏi khó','',{tai:1,mb:.5}],
+['b3','Lịch sự, tôn trọng với nhân viên phục vụ','Cách đối xử với người không mang lại lợi ích',{tam:1,hp:1}],
+['b4','Gật đầu, phản hồi đúng lúc khi nghe','',{tai:.5,tam:.5}],
+['b5','Bồn chồn, khoanh tay phòng thủ khi bàn quyền lợi','',{mb:-1}],
+['b6','Hay ngắt lời, chiếm hết câu chuyện','',{tai:-1,tam2:-.5}]]},
+{id:'hanh',name:'Hành động',hint:'Việc làm là bằng chứng mạnh nhất.',s:[
+['h1','Đúng giờ, giữ đúng hẹn','Chữ tín trong việc nhỏ',{tam:1,mb:1}],
+['h2','Gửi tài liệu, phản hồi đúng như đã hứa','',{tai:1,mb:1}],
+['h3','Chủ động chia sẻ thông tin, kết nối người khác mà không đòi lại','',{hp:1.5}],
+['h4','Tự trả tiền hoặc mời trước một cách tự nhiên','',{hp:1}],
+['h5','Đã từng đồng hành với người khác lúc khó khăn','Theo thông tin Sếp kiểm chứng được',{tam:1.5}],
+['h6','Đòi phần lợi trước khi bàn đến giá trị tạo ra','',{hp:-1.5,tam2:-.5}],
+['h7','Lời nói và việc làm không khớp nhau','',{tam:-1,mb:-1.5}],
+['h8','Ép Sếp quyết định gấp, không cho thời gian suy nghĩ','',{mb:-1.5}]]},
+{id:'khi',name:'Thần khí',hint:'Cảm nhận tổng thể về khí chất và năng lượng của người đó.',s:[
+['k1','Điềm tĩnh, vững vàng, có chiều sâu','',{tai:1},1],
+['k2','Năng lượng tích cực, truyền cảm hứng','',{tam2:1},1],
+['k3','Khiêm nhường mà vẫn tự tin','',{tai:.5,tam:.5},1],
+['k4','Càng nói chuyện càng thấy thật','',{tam:1,mb:.5},1],
+['k5','Hào nhoáng bề ngoài, nóng vội','',{tam2:-1},-1],
+['k6','Hay than phiền, đổ lỗi cho người khác','',{tai:-1,tam:-.5},-1],
+['k7','Sếp thấy bất an mà chưa rõ lý do','Trực giác đáng lưu ý, cần kiểm chứng thêm',{mb:-1},-1]]}];
+
+const T={'111':0,'100':1,'010':2,'001':3,'000':4,'011':5,'101':6,'110':7};
+const K=[[1,25,6,33,12,44,13,10],[34,51,40,62,16,32,55,54],[5,3,29,39,8,48,63,60],[26,27,4,52,23,18,22,41],[11,24,7,15,2,46,36,19],[9,42,59,53,20,57,37,61],[14,21,64,56,35,50,30,38],[43,17,47,31,45,28,49,58]];
+const H={1:['Thuần Càn','Sức sáng tạo mạnh mẽ, tự cường không nghỉ.','Đối tác mạnh và chủ động. Cần thỏa thuận rõ vai trò để hai người mạnh không tranh nhau vị trí đầu.'],
+2:['Thuần Khôn','Nhu thuận, bao dung, nâng đỡ muôn vật.','Người hỗ trợ bền bỉ. Hợp vai đồng hành, thực thi hơn là dẫn dắt.'],
+3:['Thủy Lôi Truân','Gian nan buổi đầu, mầm non đội đất.','Quan hệ cần thời gian gây dựng. Bắt đầu bằng một việc nhỏ để thử.'],
+4:['Sơn Thủy Mông','Còn non, còn mờ mịt.','Người này cần được dẫn dắt. Hợp làm học trò hơn là đối tác ngang hàng.'],
+5:['Thủy Thiên Nhu','Chờ đợi với lòng tin.','Chưa nên vội. Quan sát thêm, giữ thành tín, chờ đúng thời.'],
+6:['Thiên Thủy Tụng','Tranh tụng, hai hướng trái nhau.','Dễ bất đồng quyền lợi. Mọi điều khoản phải rõ từ đầu, tránh dấn sâu.'],
+7:['Địa Thủy Sư','Quân đội, kỷ luật, người cầm quân chính trực.','Hợp tác được khi có người dẫn dắt ngay thẳng và luật chơi chặt chẽ.'],
+8:['Thủy Địa Tỷ','Thân cận, liên kết, nương tựa nhau.','Dấu hiệu gắn bó tốt. Hãy xét kỹ lòng thành và chọn từ sớm.'],
+9:['Phong Thiên Tiểu Súc','Tích nhỏ, sức còn bị kiềm.','Có tiềm năng nhưng đang bị cản. Đi từng bước nhỏ.'],
+10:['Thiên Trạch Lý','Bước đi lễ độ, cẩn trọng.','Hợp tác được nếu giữ lễ và giữ ranh giới rõ ràng.'],
+11:['Địa Thiên Thái','Trời đất giao hòa, thông suốt.','Rất hợp. Trên dưới thông nhau, đây là thời tốt để hợp tác.'],
+12:['Thiên Địa Bĩ','Bế tắc, trên dưới không thông.','Chưa nên hợp tác lớn. Giữ mình, chờ thời.'],
+13:['Thiên Hỏa Đồng Nhân','Cùng người, đồng chí hướng nơi rộng rãi.','Hợp tác công tâm vì mục tiêu chung. Tránh biến thành phe nhóm.'],
+14:['Hỏa Thiên Đại Hữu','Có lớn, thịnh vượng.','Đối tác có nguồn lực. Cùng giữ khiêm tốn và rộng rãi thì bền.'],
+15:['Địa Sơn Khiêm','Khiêm tốn, núi ẩn dưới đất.','Người tài mà khiêm, rất đáng quý và bền lâu.'],
+16:['Lôi Địa Dự','Vui vẻ, hứng khởi.','Năng lượng tốt, nhưng coi chừng ham vui mà lơ là. Cần kế hoạch rõ.'],
+17:['Trạch Lôi Tùy','Thuận theo, đi theo.','Hợp làm người đồng hành. Sếp cần giữ vai trò định hướng.'],
+18:['Sơn Phong Cổ','Sửa chữa cái đã hư hỏng.','Có vấn đề tồn đọng. Chỉ hợp tác khi đã làm rõ và xử lý xong.'],
+19:['Địa Trạch Lâm','Đến gần, đang lớn mạnh.','Cơ hội đang tới. Nắm lấy nhưng lường trước lúc suy.'],
+20:['Phong Địa Quan','Quan sát, chiêm ngưỡng.','Chưa đủ dữ kiện. Hãy nhìn thêm hành động của họ.'],
+21:['Hỏa Lôi Phệ Hạp','Cắn đứt vật cản, phân xử rõ ràng.','Có trở ngại cần giải quyết dứt khoát bằng điều khoản minh bạch.'],
+22:['Sơn Hỏa Bí','Trang sức, vẻ đẹp bên ngoài.','Coi chừng hình thức hơn thực chất. Hãy nhìn vào nội dung.'],
+23:['Sơn Địa Bác','Bóc mòn, suy dần.','Nhiều dấu hiệu bào mòn. Không nên hợp tác lúc này.'],
+24:['Địa Lôi Phục','Trở lại, phục hồi.','Một khởi đầu mới tốt lành. Tiến chậm mà chắc.'],
+25:['Thiên Lôi Vô Vọng','Chân thật, không vọng động.','Người thật thà. Hợp tác ngay thẳng, đừng mưu lợi ngoài chính đạo.'],
+26:['Sơn Thiên Đại Súc','Tích lũy lớn.','Người có thực lực. Hợp tác dài hạn tốt.'],
+27:['Sơn Lôi Di','Nuôi dưỡng.','Xem họ nuôi dưỡng điều gì và người nào. Chọn người biết nuôi điều tốt.'],
+28:['Trạch Phong Đại Quá','Quá mức, cột nhà cong vì gánh nặng.','Kỳ vọng đang quá tải. Nên giảm quy mô cam kết.'],
+29:['Thuần Khảm','Hiểm nạn chồng hiểm nạn.','Nhiều rủi ro. Chỉ đi tiếp khi giữ chữ tín và có phương án an toàn.'],
+30:['Thuần Ly','Sáng sủa, nương vào nhau.','Người sáng suốt. Cần dựa trên chính đạo để bền.'],
+31:['Trạch Sơn Hàm','Cảm ứng, hai lòng rung động.','Hai bên cảm thông tự nhiên. Giữ lòng rộng mở để đón nhận.'],
+32:['Lôi Phong Hằng','Bền lâu, kiên định.','Quan hệ có thể lâu dài và nhất quán.'],
+33:['Thiên Sơn Độn','Lui ẩn đúng lúc.','Nên giữ khoảng cách, biết rút lui khi cần.'],
+34:['Lôi Thiên Đại Tráng','Sức mạnh lớn.','Sức mạnh dồi dào nhưng dễ quá cứng. Cần chính đạo dẫn đường.'],
+35:['Hỏa Địa Tấn','Tiến lên, mặt trời mọc trên đất.','Hợp tác thuận lợi, cùng phát triển.'],
+36:['Địa Hỏa Minh Di','Ánh sáng bị che lấp.','Hoàn cảnh chưa thuận hoặc có điều bị che giấu. Giữ mình sáng suốt.'],
+37:['Phong Hỏa Gia Nhân','Người trong nhà.','Hợp tác như gia đình. Cần nề nếp và vai trò rõ.'],
+38:['Hỏa Trạch Khuê','Trái ngược, khác biệt.','Hai bên khác hướng. Chỉ hợp làm việc nhỏ.'],
+39:['Thủy Sơn Kiển','Trắc trở, chân khó bước.','Đường đang khó. Nên dừng lại và tìm người hiền giúp sức.'],
+40:['Lôi Thủy Giải','Giải tỏa, khó khăn tan dần.','Hợp tác giúp gỡ nút thắt cho cả hai.'],
+41:['Sơn Trạch Tổn','Bớt đi.','Phải chịu thiệt trước. Có lòng thành thì sau sẽ được lợi.'],
+42:['Phong Lôi Ích','Thêm vào, bớt trên thêm dưới.','Người biết bớt phần mình để làm lợi cho người. Đối tác hào phóng.'],
+43:['Trạch Thiên Quải','Quyết đoán, gạt bỏ điều xấu.','Cần dứt khoát làm rõ những điều chưa minh bạch.'],
+44:['Thiên Phong Cấu','Gặp gỡ bất ngờ.','Coi chừng sức hút ban đầu. Đừng vội gắn bó sâu.'],
+45:['Trạch Địa Tụy','Tụ hội, quy tụ.','Hợp để gom người, xây dựng cộng đồng.'],
+46:['Địa Phong Thăng','Đi lên từ từ.','Phát triển bền vững nhờ tích lũy từng bước.'],
+47:['Trạch Thủy Khốn','Khốn cùng, bị vây hãm.','Họ đang gặp khó. Lời nói chưa chắc đáng tin, hãy xem hành động.'],
+48:['Thủy Phong Tỉnh','Cái giếng, nguồn nước nuôi người.','Nguồn lực bền, phục vụ nhiều người. Cần được chăm sóc.'],
+49:['Trạch Hỏa Cách','Thay đổi, cải cách.','Hợp tác mang lại đổi mới. Cần đúng thời và được lòng tin.'],
+50:['Hỏa Phong Đỉnh','Cái đỉnh, nuôi người hiền.','Hợp tác lớn, tạo giá trị mới. Trọng dụng người tài.'],
+51:['Thuần Chấn','Sấm động liên hồi.','Nhiều biến động. Giữ bình tĩnh trước khi quyết.'],
+52:['Thuần Cấn','Núi chồng núi, dừng lại.','Biết dừng đúng lúc. Chưa phải lúc tiến.'],
+53:['Phong Sơn Tiệm','Tiến dần dần.','Quan hệ tốt nếu đi từ từ, đúng trình tự.'],
+54:['Lôi Trạch Quy Muội','Danh phận lệch lạc.','Quan hệ không cân xứng. Cẩn thận về vị trí và quyền lợi.'],
+55:['Lôi Hỏa Phong','Thịnh lớn, rực rỡ.','Đang lúc thịnh. Hãy lo cho lúc suy và giữ minh bạch.'],
+56:['Hỏa Sơn Lữ','Lữ khách, khách đường xa.','Quan hệ mang tính tạm thời. Giữ lễ, đừng cam kết lâu dài.'],
+57:['Thuần Tốn','Gió thổi, thấm dần.','Người mềm mỏng, khéo léo. Cần đi cùng người có chí hướng rõ.'],
+58:['Thuần Đoài','Vui vẻ, đẹp lòng.','Giao tiếp tốt. Xem niềm vui ấy có đi kèm sự chính trực không.'],
+59:['Phong Thủy Hoán','Lan tỏa, phân tán.','Cần một mục tiêu chung đủ lớn để gắn kết.'],
+60:['Thủy Trạch Tiết','Tiết chế, có chừng mực.','Hợp tác cần giới hạn và quy tắc vừa phải.'],
+61:['Phong Trạch Trung Phu','Thành tín từ trong lòng.','Đối tác chân thành, đáng tin, biết cùng chia chén rượu ngon.'],
+62:['Lôi Sơn Tiểu Quá','Hơi quá ở việc nhỏ.','Hợp làm việc nhỏ, chưa hợp việc lớn.'],
+63:['Thủy Hỏa Ký Tế','Đã xong, đã thành.','Mọi thứ đang ổn. Giữ gìn kẻo sinh loạn.'],
+64:['Hỏa Thủy Vị Tế','Chưa xong, còn đang đi.','Còn nhiều tiềm năng. Cẩn trọng từng bước để hoàn thành.']};
+
+const $=id=>document.getElementById(id);
+let tab=0,checked=new Set(),last=null;
+const all=CH.flatMap(c=>c.s.map(s=>({ch:c,s})));
+
+function tabs(){
+ $('tabs').innerHTML=CH.map((c,i)=>{const n=c.s.filter(s=>checked.has(s[0])).length;return `<button role="tab" aria-selected="${i===tab}" data-i="${i}">${c.name}${n?`<span class="n">${n}</span>`:''}</button>`}).join('');
+}
+function pane(){
+ const c=CH[tab],pos=c.s.filter(s=>!isNeg(s)),neg=c.s.filter(isNeg);
+ const row=s=>`<label class="sig${isNeg(s)?' neg':''}"><input type="checkbox" data-id="${s[0]}" ${checked.has(s[0])?'checked':''}><span>${s[1]}${s[2]?`<small>${s[2]}</small>`:''}</span></label>`;
+ $('pane').innerHTML=`<h2>${c.name}</h2><p class="hint">${c.hint}</p><div class="grp">Biểu hiện tích cực</div>${pos.map(row).join('')}<div class="grp">Biểu hiện cần lưu ý</div>${neg.map(row).join('')}`;
+}
+function isNeg(s){return Object.values(s[3]).reduce((a,b)=>a+b,0)<0}
+function calc(){
+ const sc={mb:50,tam:50,tai:50,hp:50,tam2:50};let khi=50;
+ for(const {ch,s} of all){if(!checked.has(s[0]))continue;for(const k in s[3])sc[k]+=s[3][k]*12;if(s[4])khi+=s[4]*14}
+ for(const k in sc)sc[k]=Math.max(0,Math.min(100,Math.round(sc[k])));
+ khi=Math.max(0,Math.min(100,khi));
+ const order=[sc.mb,sc.tam,sc.tai,sc.hp,sc.tam2,khi];
+ const bits=order.map(v=>v>=55?1:0);
+ const lo=T[bits.slice(0,3).join('')],up=T[bits.slice(3).join('')];
+ const num=K[up][lo];
+ const avg=Math.round((sc.mb+sc.tam+sc.tai+sc.hp+sc.tam2)/5);
+ return {sc,khi,bits,num,avg};
+}
+function render(){
+ tabs();
+ const r=calc();last=r;
+ const n=checked.size;
+ const v=$('verdict');
+ if(n<6){v.className='verdict idle';v.innerHTML=`<b>Chưa đủ quan sát</b><span>Đã tick ${n} biểu hiện. Hãy tick ít nhất 6 để có đánh giá.</span>`}
+ else{
+  const neg=all.filter(x=>checked.has(x.s[0])&&isNeg(x.s)).length;
+  let cls='verdict',t,d;
+  if(r.avg>=70&&r.sc.tam>=60&&r.sc.mb>=60){t='Nên tiến tới hợp tác';d='Tâm và Minh bạch đều vững. Bắt đầu bằng một dự án cụ thể, có thỏa thuận rõ.'}
+  else if(r.avg>=58&&r.sc.tam>=50){cls+=' warn';t='Hợp tác có điều kiện';d='Có điểm sáng nhưng còn tiêu chí yếu. Thử một việc nhỏ, ràng buộc bằng văn bản.'}
+  else if(r.avg>=45){cls+=' warn';t='Cần quan sát thêm';d='Chưa đủ cơ sở để tin. Gặp thêm và kiểm chứng qua hành động.'}
+  else{cls+=' bad';t='Chưa nên hợp tác';d='Nhiều dấu hiệu cần lưu ý. Giữ quan hệ xã giao, chưa nên cam kết.'}
+  if(neg>=4&&!cls.includes('bad')){cls='verdict bad';t='Thận trọng cao';d=`Có ${neg} biểu hiện cần lưu ý. Đừng để ấn tượng đẹp che mất những dấu hiệu này.`}
+  v.className=cls;v.innerHTML=`<b>${t}</b><span>Điểm trung bình ${r.avg}/100 · ${d}</span>`;
+ }
+ $('bars').innerHTML=C.map(([k,name])=>`<div class="bar${r.sc[k]<55?' low':''}"><span>${name}</span><i><em style="width:${r.sc[k]}%"></em></i><b>${r.sc[k]}</b></div>`).join('')+`<div class="bar${r.khi<55?' low':''}"><span>Thần khí</span><i><em style="width:${r.khi}%"></em></i><b>${r.khi}</b></div>`;
+ $('lines').innerHTML=[5,4,3,2,1,0].map(i=>`<div class="ln${r.bits[i]?' y':''}"><span></span><span></span></div>`).join('');
+ if(n<6){$('hno').textContent='';$('hname').textContent='Quẻ chưa thành';$('hmean').textContent='Cần thêm quan sát để các hào hiện rõ.';$('hadv').textContent='';$('notes').innerHTML='';return}
+ const h=H[r.num];
+ $('hno').textContent='Quẻ số '+r.num;$('hname').textContent=h[0];$('hmean').textContent=h[1];$('hadv').textContent='Lời khuyên: '+h[2];
+ const good=all.filter(x=>checked.has(x.s[0])&&!isNeg(x.s)).map(x=>x.s[1]);
+ const bad=all.filter(x=>checked.has(x.s[0])&&isNeg(x.s)).map(x=>x.s[1]);
+ const weak=C.filter(([k])=>r.sc[k]<55).map(c=>c[1]);
+ const esc=t=>t.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+ $('notes').innerHTML=(good.length?`<h4>Điểm sáng</h4><ul>${good.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:'')+(bad.length?`<h4>Điểm cần kiểm chứng</h4><ul>${bad.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:'')+(weak.length?`<h4>Lần gặp sau, hãy để ý</h4><ul>${weak.map(w=>`<li>${esc(w)}: ${tip(w)}</li>`).join('')}</ul>`:'');
+}
+function tip(w){return {'Minh bạch':'đề nghị ghi thỏa thuận thành văn bản và xem phản ứng.','Tâm':'xem họ cư xử với người không mang lại lợi ích cho họ.','Tài':'nhờ họ giải một vấn đề cụ thể và xem cách họ làm.','Hào phóng':'xem họ chia phần cho đội ngũ và người giới thiệu ra sao.','Tầm':'hỏi họ muốn tổ chức của mình ra sao sau 5 năm.'}[w]}
+
+function load(){try{return JSON.parse(localStorage.getItem('dd_partners')||'[]')}catch(e){return []}}
+function store(a){try{localStorage.setItem('dd_partners',JSON.stringify(a));return true}catch(e){return false}}
+function hist(){
+ const a=load(),esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+ $('hist').innerHTML=a.length?a.map((p,i)=>`<button class="hc" data-i="${i}"><b>${esc(p.name||'Chưa đặt tên')}</b><small>${esc(p.date||'')} · ${esc(H[p.num]?H[p.num][0]:'')} · ${p.avg}/100</small></button>`).join(''):'<p class="empty">Chưa có đánh giá nào được lưu trên trình duyệt này.</p>';
+}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=+b.dataset.i;tabs();pane()});
+$('pane').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;e.target.checked?checked.add(id):checked.delete(id);render()});
+$('save').addEventListener('click',()=>{
+ if(checked.size<6){$('save').textContent='Cần ít nhất 6 biểu hiện';setTimeout(()=>$('save').textContent='Lưu đánh giá',1600);return}
+ const a=load();a.unshift({name:$('pname').value.trim(),ctx:$('pctx').value.trim(),date:$('pdate').value,note:$('note').value,ids:[...checked],num:last.num,avg:last.avg,at:Date.now()});
+ $('save').textContent=store(a)?'Đã lưu':'Trình duyệt không cho lưu';setTimeout(()=>$('save').textContent='Lưu đánh giá',1600);hist();
+});
+$('hist').addEventListener('click',e=>{const b=e.target.closest('.hc');if(!b)return;const p=load()[+b.dataset.i];if(!p)return;
+ $('pname').value=p.name||'';$('pctx').value=p.ctx||'';$('pdate').value=p.date||'';$('note').value=p.note||'';checked=new Set(p.ids||[]);pane();render();window.scrollTo({top:0,behavior:'smooth'})});
+$('reset').addEventListener('click',()=>{checked.clear();$('pname').value='';$('pctx').value='';$('note').value='';$('pdate').value=today();pane();render()});
+$('copy').addEventListener('click',async()=>{
+ const r=last,h=H[r.num];
+ const txt=`Thẩm định đối tác: ${$('pname').value||'(chưa đặt tên)'}\nBối cảnh: ${$('pctx').value}\nNgày: ${$('pdate').value}\n${$('verdict').innerText}\n`+C.map(([k,n])=>`${n}: ${r.sc[k]}`).join(' · ')+` · Thần khí: ${r.khi}\n`+(checked.size>=6?`Quẻ số ${r.num} ${h[0]}: ${h[1]} ${h[2]}\n`:'')+($('note').value?`Ghi chú: ${$('note').value}`:'');
+ try{await navigator.clipboard.writeText(txt);$('copy').textContent='Đã sao chép'}catch(e){$('copy').textContent='Không sao chép được'}
+ setTimeout(()=>$('copy').textContent='Sao chép kết quả',1600);
+});
+$('pdate').value=today();
+tabs();pane();render();hist();
+}
+</script>
+</body>
+</html>
